@@ -1,0 +1,400 @@
+/* =====================================================================
+   COLOURS: the only place colours are set for the whole site.
+   ---------------------------------------------------------------------
+   To change the colour theme, change the values below and save.
+   Every page uses these names, so the whole site follows.
+   Colours are written as hex codes (#rrggbb). Any colour picker shows them.
+
+   Theme: light cyan (#66FFFF). A light main colour is too pale to read as
+   text on white, so headings and links use --brand-text, a dark shade of
+   the same colour, and text on the top bar (--on-brand) is dark, not white.
+   ===================================================================== */
+:root {
+  --brand: #66ffff;       /* main colour: top bar, numbered circles, current page text in the menu */
+  --brand-dark: #008b8b;  /* deeper shade: progress bar, tick boxes, edges of the top bar and circles */
+  --brand-text: #005f5f;  /* main colour as text: headings, links, big figures (dark so it reads on white) */
+  --on-brand: #003333;    /* text on top of the main colour; also the current-page marker in the menu */
+  --page-bg: #ffffff;     /* page background */
+  --text: #102020;        /* normal text */
+  --muted-text: #3f5555;  /* smaller, quieter text such as "Source" lines */
+  --border: #b8e0e0;      /* thin lines around boxes */
+  --card-bg: #e6fbfb;     /* background of boxes (cards) and the footer */
+  --focus-ring: #b45309;  /* outline shown when moving around with the keyboard */
+}
+
+/* =====================================================================
+   Layout and text styles below use only the colour names above.
+   You do not need to edit anything below to change the colours.
+   ===================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page-bg);
+  color: var(--text);
+  /* System fonts: nothing is downloaded from font services. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Keeps content to a comfortable reading width, with side padding on phones. */
+.container {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+a {
+  color: var(--brand-text);
+}
+
+a:hover {
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--brand-text);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.9rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 2rem 0 0.75rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.lead {
+  font-size: 1.15rem;
+}
+
+/* ---------- Header (top bar with the menu) ---------- */
+.site-header {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-bottom: 2px solid var(--brand-dark);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.site-name {
+  color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.site-name:hover {
+  color: var(--on-brand);
+  text-decoration: underline;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.375rem;
+  color: var(--on-brand);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-nav a:hover {
+  color: var(--on-brand);
+  text-decoration: underline;
+}
+
+/* The page you are on is shown with the colours swapped, and underlined. */
+.site-nav a[aria-current="page"],
+.site-nav a[aria-current="page"]:hover {
+  background: var(--on-brand);
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* On the top bar, the keyboard outline uses the top bar's text colour. */
+.site-header :focus-visible {
+  outline-color: var(--on-brand);
+}
+
+/* ---------- Main content ---------- */
+main {
+  flex: 1;
+  padding-bottom: 2.5rem;
+}
+
+/* ---------- Cards (boxes) ---------- */
+.card-grid {
+  display: grid;
+  /* Two boxes side by side on wide screens, one under another on phones. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card h2 {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+}
+
+.fact-label {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fact-value {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--brand-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ---------- "What changes" list ---------- */
+.change-list {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.change-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--brand-dark);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ---------- Source links ---------- */
+.source {
+  margin: 0.5rem 0 0;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.source a {
+  color: var(--muted-text);
+}
+
+.source a:hover {
+  color: var(--text);
+}
+
+/* ---------- Notes box ---------- */
+.note {
+  border-left: 4px solid var(--brand-dark);
+  background: var(--card-bg);
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+.note ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.note li + li {
+  margin-top: 0.4rem;
+}
+
+/* ---------- Form controls (dates page) ---------- */
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--page-bg);
+  border: 2px solid var(--brand-dark);
+  border-radius: 0.375rem;
+  padding: 0.4rem 0.6rem;
+  min-width: 11rem;
+}
+
+/* ---------- Checklist ---------- */
+.progress-text {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--brand-text);
+  margin: 1rem 0 0.5rem;
+}
+
+.progress-bar {
+  height: 0.75rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--brand-dark);
+  transition: width 0.2s ease;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.task {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.task input[type="checkbox"] {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.15rem;
+  accent-color: var(--brand-dark);
+  cursor: pointer;
+}
+
+.task label {
+  cursor: pointer;
+}
+
+.task-title {
+  display: block;
+  font-weight: 700;
+}
+
+.task.done .task-title {
+  color: var(--brand-text);
+}
+
+.task-detail {
+  display: block;
+  color: var(--muted-text);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--muted-text);
+  font-size: 0.95rem;
+}
+
+.site-footer .container {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer strong {
+  color: var(--text);
+}
+
+/* ---------- Smaller screens (phones) ---------- */
+@media (max-width: 40rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .site-nav a {
+    padding: 0.35rem 0.55rem;
+  }
+
+  .fact-value {
+    font-size: 1.3rem;
+  }
+}
